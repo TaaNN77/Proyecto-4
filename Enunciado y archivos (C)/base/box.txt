@@ -1,0 +1,43 @@
+# ==============================================================================
+# 3D Box Wireframe Polygon Model
+# 
+# Vertices are defined as C-style structs:
+#   struct Vertex { x, y, z }
+#
+# Coordinates are normalized between -1.0 and 1.0.
+# ==============================================================================
+
+# Front 4 vertices (Z = +1.0)
+struct Vertex { -1.0, -1.0,  1.0 }   # Vertex 0: Front Bottom Left
+struct Vertex {  1.0, -1.0,  1.0 }   # Vertex 1: Front Bottom Right
+struct Vertex {  1.0,  1.0,  1.0 }   # Vertex 2: Front Top Right
+struct Vertex { -1.0,  1.0,  1.0 }   # Vertex 3: Front Top Left
+
+# Back 4 vertices (Z = -1.0)
+struct Vertex { -1.0, -1.0, -1.0 }   # Vertex 4: Back Bottom Left
+struct Vertex {  1.0, -1.0, -1.0 }   # Vertex 5: Back Bottom Right
+struct Vertex {  1.0,  1.0, -1.0 }   # Vertex 6: Back Top Right
+struct Vertex { -1.0,  1.0, -1.0 }   # Vertex 7: Back Top Left
+
+# ==============================================================================
+# Wireframe Edges (12 edges connecting the 8 vertices)
+# Syntax: edge <vertex_index_1> <vertex_index_2>
+# ==============================================================================
+
+# Front face square
+edge 0 1
+edge 1 2
+edge 2 3
+edge 3 0
+
+# Back face square
+edge 4 5
+edge 5 6
+edge 6 7
+edge 7 4
+
+# Connecting edges (Front to Back)
+edge 0 4
+edge 1 5
+edge 2 6
+edge 3 7
