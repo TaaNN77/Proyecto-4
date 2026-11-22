@@ -1,11 +1,11 @@
 #!/bin/bash
 # Uso: ./subir.sh "mensaje del commit"
 
-if [ -z "$1" ]; then
-  MSG="cambios $(date '+%Y-%m-%d %H:%M')"
-else
-  MSG="$1"
-fi
+read -p "Mensaje del commit: " MSG
+
+while [ -z "$MSG" ]; do
+  read -p "No puede estar vacío. Mensaje del commit: " MSG
+done
 
 git add .
 git commit -m "$MSG"
