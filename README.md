@@ -137,9 +137,11 @@ Estas pruebas permitieron verificar el funcionamiento utilizado durante el desar
 
 ## 10. Evidencia de funcionamiento
 
+Se realizaron pruebas del proyecto utilizando el ESP32-S3 y la pantalla OLED, donde se comprobó el funcionamiento del renderizado y la rotación continua del cubo tridimensional.
 
+Las fotografías y el video del funcionamiento se encuentran en la carpeta de evidencias del repositorio.
 
-
+Ver carpeta de evidencias
 
 ## 11. Resultado final
 Se logró implementar un sistema de renderizado 3D sencillo en el microcontrolador ESP32-S3. Se integraron operaciones matemáticas en punto fijo Q16.16, rutinas en ensamblador Xtensa, rotaciones tridimensionales y proyección en perspectiva para visualizar un cubo de alambre en una pantalla OLED.
