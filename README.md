@@ -89,7 +89,7 @@ Las operaciones principales se implementaron en ensamblador Xtensa mediante las 
 - fx_div(): división, manteniendo la escala Q16.16.
 Estas rutinas se utilizan desde el código en C a través de math_ops.c. Para calcular seno y coseno se emplearon aproximaciones mediante series de Taylor, evitando llamar directamente a las funciones trigonométricas de math.h durante el renderizado.
 
-6. Funcionamiento del renderizador
+## 6. Funcionamiento del renderizador
 El renderizado se realiza siguiendo estos pasos:
 1. Se define el cubo con ocho vértices y doce aristas.
 2. Se calculan las aproximaciones de seno y coseno para los ángulos de rotación.
@@ -101,7 +101,7 @@ El renderizado se realiza siguiendo estos pasos:
 8. Se actualiza periódicamente el ángulo alrededor del eje Y para producir el movimiento.
 También se ajustó la posición vertical de la imagen para mantener el cubo dentro de la zona azul de la pantalla utilizada.
 
-7. Compilación del proyecto
+## 7. Compilación del proyecto
 Para compilar se necesita tener ESP-IDF instalado y configurado para el ESP32-S3. Las pruebas se realizaron en Ubuntu con ESP-IDF 5.4.1.
 
 Primero se activa el entorno de ESP-IDF:
