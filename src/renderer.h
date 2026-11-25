@@ -41,9 +41,7 @@ typedef struct {
     int valid;  /* 1: punto delante de la camara, 0: descartado */
 } Point2D;
 
-/* Configuracion del renderizado (la geometria usa Q16.16).
- * CORRECCION: estos campos son angle_x_rad, angle_y_rad y angle_z_rad,
- * NO angle_x_deg, etc. renderer.c utiliza estos mismos nombres. */
+/* Configuracion del renderizado (la geometria usa Q16.16) */
 typedef struct {
     num_t angle_x_rad;  /* radianes Q16.16, giro alrededor de X */
     num_t angle_y_rad;  /* radianes Q16.16, giro alrededor de Y */
@@ -73,10 +71,10 @@ Point2D project_vertex(Vertex3D v, int screen_w, int screen_h,
                        num_t cam_dist, num_t focal_scale);
 
 /* BLOQUE 4: combina rotacion, proyeccion y trazado de aristas. */
-void render_wireframe(Framebuffer *fb, const Model *model, const RenderConfig *cfg);
-
-/* BLOQUE 5: exportadores para PRUEBAS EN LINUX.
- * Crean imagenes blanco/negro. No son el controlador de la pantalla OLED. */
+void render_wireframe(Framebuffer *fb,
+                      const Model *model,
+                      const RenderConfig *cfg);
+/* Funciones para guardar las imagenes */
 int save_bmp(const Framebuffer *fb, const char *filename);
 int save_ppm(const Framebuffer *fb, const char *filename);
 

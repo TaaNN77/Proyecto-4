@@ -1,1 +1,17 @@
 Otros/*.rpm
+# Archivos generados por ESP-IDF
+esp32s3/build/
+esp32s3/build_incompleto/
+esp32s3/build_minimo/
+
+# Archivos temporales de Ubuntu
+src/*.bmp
+src/*.ppm
+src/prueba_cubo
+*.o
+
+# Copias de seguridad
+*.bak
+
+# Configuracion local de VS Code
+.vscode/
