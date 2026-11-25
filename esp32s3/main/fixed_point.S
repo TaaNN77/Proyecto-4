@@ -98,46 +98,46 @@ fx_div:
     beqz a3, .Ldiv_zero
 
     /* Determinar el signo */
-    xor a8, a2, a3
+    xor a8, a2, a3  // Comparar signos: el bit más significativo indica si son distintos
 
     /* Obtener magnitudes */
-    abs a4, a2
-    abs a5, a3
+    abs a4, a2  // Dividendo
+    abs a5, a3  // Divisor
 
     /* Cociente y residuo iniciales */
-    quou a6, a4, a5
-    remu a7, a4, a5
+    quou a6, a4, a5 // Cociente entero
+    remu a7, a4, a5 // Residuo entero
 
     /* Calcular 16 bits fraccionarios */
-    movi a9, 16
+    movi a9, 16 // Inicializar contador para calcular 16 bits fraccionarios
 
 .Ldiv_loop:
 
     /* Conservar el bit alto del residuo */
-    srli a10, a7, 31
+    srli a10, a7, 31    // Se guarda para detectar si el desplazamiento produce desbordamiento
 
     /* Desplazar residuo y cociente */
     slli a7, a7, 1
     slli a6, a6, 1
 
     /* Comparar con el divisor */
-    bnez a10, .Ldiv_subtract
-    bltu a7, a5, .Ldiv_skip
+    bnez a10, .Ldiv_subtract    // Si el residuo tenía el bit 31 en 1, realizar la resta
+    bltu a7, a5, .Ldiv_skip     // Si el residuo es menor que el divisor, no se realiza la resta
 
 .Ldiv_subtract:
 
-    sub a7, a7, a5
-    addi a6, a6, 1
+    sub a7, a7, a5  // Restar el divisor al residuo
+    addi a6, a6, 1  // Colocar un 1 en el nuevo bit del cociente
 
 .Ldiv_skip:
 
-    addi a9, a9, -1
-    bnez a9, .Ldiv_loop
+    addi a9, a9, -1 // Decrementar el contador de iteraciones
+    bnez a9, .Ldiv_loop // Si faltan iteraciones, repetir el proceso
 
     /* Restaurar signo del resultado */
-    bgez a8, .Ldiv_done
+    bgez a8, .Ldiv_done // Si los operandos tenían el mismo signo, conservar el signo positivo
 
-    neg a6, a6
+    neg a6, a6  // Si tenían signos diferentes, negar el resultado
 
 .Ldiv_done:
 

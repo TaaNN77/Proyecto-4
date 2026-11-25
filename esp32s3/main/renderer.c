@@ -205,8 +205,7 @@ void render_wireframe(Framebuffer *fb, const Model *model, const RenderConfig *c
     if (model->vertex_count <= 0 || model->vertex_count > RENDER_MAX_VERTICES) return;
 
     /* FUNCIONES DE math_ops.c: approx_cos() y approx_sin().
-     * Los angulos vienen de RenderConfig como radianes Q16.16.
-     * CORRECCION: los nombres angle_x_rad/y_rad/z_rad SI estan en renderer.h. */
+     * Los angulos vienen de RenderConfig como radianes Q16.16. */
     num_t cos_x = approx_cos(cfg->angle_x_rad);
     num_t sin_x = approx_sin(cfg->angle_x_rad);
     num_t cos_y = approx_cos(cfg->angle_y_rad);
